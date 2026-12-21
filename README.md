@@ -2,6 +2,10 @@
 
 A frontend assessment app with deterministic synthetic data and mock client-side authentication. No backend, API, real credentials, external fonts, or CDN assets are used. Defects may exist.
 
+## Hosted assessment
+
+Open https://pdp-banyan.github.io/teamdesk-qa-assessment/ to test the app without local installation. Use the same demo credentials below. Read CANDIDATE_BRIEF.md for tasks; automation can target the hosted URL.
+
 ## Setup
 
 Prerequisites: Node.js 22.12+ (or Node.js 20.19+) and npm. From this directory:
@@ -11,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:5173. Other checks:
+Open http://127.0.0.1:5173/teamdesk-qa-assessment/. Other checks:
 
 ```sh
 npm run typecheck
@@ -35,3 +39,7 @@ This is a mock login, not secure authentication. The dummy session uses localSto
 - Activity shows a fixed list with actors from Users and UTC timestamps.
 
 See CANDIDATE_BRIEF.md for the exercise. Use the blank submission templates and put automation in candidate-tests/.
+
+## Deployment
+
+GitHub Actions builds and deploys only dist/ to GitHub Pages on pushes to main. Repository Settings → Pages must use GitHub Actions as the source. The Vite base path matches the repository name.
